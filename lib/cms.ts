@@ -16,6 +16,20 @@ import type {
 const dataDir = path.join(process.cwd(), "data");
 
 async function readJson<T>(file: string, fallback: T): Promise<T> {
+  if (process.env.BLOB_READ_WRITE_TOKEN) {
+    try {
+      const { list } = await import("@vercel/blob");
+      const result = await list({ prefix: `cms/${file}`, limit: 1 });
+      const blob = result.blobs.find((item) => item.pathname === `cms/${file}`);
+      if (blob) {
+        const response = await fetch(blob.url, { cache: "no-store" });
+        if (response.ok) return JSON.parse(await response.text()) as T;
+      }
+    } catch {
+      // A repository copy remains the fallback.
+    }
+  }
+
   try {
     const raw = await fs.readFile(path.join(dataDir, file), "utf8");
     return JSON.parse(raw) as T;
@@ -25,7 +39,18 @@ async function readJson<T>(file: string, fallback: T): Promise<T> {
 }
 
 async function writeJson(file: string, data: unknown) {
-  await fs.writeFile(path.join(dataDir, file), JSON.stringify(data, null, 2), "utf8");
+  const json = JSON.stringify(data, null, 2);
+  if (process.env.BLOB_READ_WRITE_TOKEN) {
+    const { put } = await import("@vercel/blob");
+    await put(`cms/${file}`, json, {
+      access: "public",
+      addRandomSuffix: false,
+      allowOverwrite: true,
+      contentType: "application/json",
+    });
+  } else {
+    await fs.writeFile(path.join(dataDir, file), json, "utf8");
+  }
 }
 
 export async function getSettings() {
