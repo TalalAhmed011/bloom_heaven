@@ -60,6 +60,11 @@ export async function saveCms(col: string, payload: unknown) {
   const write = writers[col];
   if (!write) return { ok: false, error: "Unknown section." };
   try {
+    if (col === "settings") {
+      const settings = payload as { heroImage?: string };
+      const imageError = await validateHeroImage(settings.heroImage || "");
+      if (imageError) return { ok: false, error: imageError };
+    }
     await write(payload);
     revalidatePath("/", "layout");
     refresh();
@@ -92,4 +97,35 @@ export async function uploadImage(formData: FormData) {
   await fs.writeFile(path.join(dir, name), buf);
   revalidatePath("/", "layout");
   return { ok: true as const, url: `/uploads/${name}` };
+}
+
+async function validateHeroImage(url: string): Promise<string | null> {
+  const value = url.trim();
+  if (!value) return "Hero image URL is required.";
+  if (value.startsWith("/")) return null;
+
+  try {
+    const parsed = new URL(value);
+    if (parsed.protocol !== "http:" && parsed.protocol !== "https:") {
+      return "Use a direct image URL beginning with http:// or https://.";
+    }
+
+    let response: Response;
+    try {
+      response = await fetch(parsed, { method: "HEAD", redirect: "follow", signal: AbortSignal.timeout(8000) });
+      if (!response.ok) throw new Error("HEAD failed");
+    } catch {
+      response = await fetch(parsed, { method: "GET", redirect: "follow", signal: AbortSignal.timeout(8000) });
+    }
+
+    if (!response.ok) return "The hero image link returned an error. Choose another image.";
+    const contentType = response.headers.get("content-type")?.toLowerCase() || "";
+    if (contentType.startsWith("image/") && !contentType.includes("svg") && !contentType.includes("heic")) return null;
+
+    const supportedExtension = /\.(avif|gif|jpe?g|png|webp)(?:\?|$)/i.test(parsed.pathname + parsed.search);
+    if (supportedExtension) return null;
+    return "Unsupported image format. Please use a JPG, PNG, GIF, WEBP or AVIF image.";
+  } catch {
+    return "Could not verify the hero image link. Please check that it is online and try again.";
+  }
 }

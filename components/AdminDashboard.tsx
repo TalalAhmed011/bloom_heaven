@@ -30,9 +30,12 @@ export function AdminDashboard({ initial }: { initial: Data }) {
     setMsg("Saving...");
     try {
       const res = await saveCms(col, payload);
-      setMsg(res.ok ? "Saved. Your website is updated." : res.error || "Could not save. Please try again.");
+      const text = res.ok ? "Saved. Your website is updated." : res.error || "Could not save. Please try again.";
+      setMsg(text);
+      window.setTimeout(() => setMsg(""), res.ok ? 4000 : 7000);
     } catch {
       setMsg("Could not save. Check the image URL or your connection and try again.");
+      window.setTimeout(() => setMsg(""), 7000);
     }
   }
 
@@ -58,7 +61,7 @@ export function AdminDashboard({ initial }: { initial: Data }) {
           </button>
         </form>
       </div>
-      {msg && <p role="status" aria-live="polite" className="mt-4 rounded-full bg-blush/40 px-4 py-2 text-sm">{msg}</p>}
+      {msg && <p role="status" aria-live="polite" className="fixed right-5 top-5 z-100 max-w-sm rounded-2xl bg-forest px-5 py-3 text-sm text-ivory shadow-2xl">{msg}</p>}
       <div className="mt-6 flex flex-wrap gap-2">
         {TABS.map((t) => (
           <button
@@ -505,7 +508,7 @@ function SettingsTab({
         </label>
         {settings.heroImage && (
           <div className="mt-3 h-48 overflow-hidden rounded-xl border border-rose/20">
-            <NextImage src={settings.heroImage} alt="Hero preview" width={1200} height={480} className="h-48 w-full object-cover" />
+            <NextImage src={settings.heroImage} alt="Hero preview" width={1200} height={480} unoptimized className="h-48 w-full object-cover" />
           </div>
         )}
         {imageStatus === "checking" && <p className="mt-2 text-sm text-muted">Checking hero image...</p>}
@@ -523,7 +526,7 @@ function SettingsTab({
       <Field label="Instagram handle" value={settings.instagramHandle} onChange={(v) => set("instagramHandle", v)} />
       <Field label="Admin password" value={settings.adminPassword} onChange={(v) => set("adminPassword", v)} />
       <Field label="Newsletter discount %" value={settings.newsletterDiscountPercent} onChange={(v) => set("newsletterDiscountPercent", Number(v))} />
-      <Save onClick={onSave} disabled={imageStatus !== "valid"} />
+      <Save onClick={onSave} />
     </div>
   );
 }
