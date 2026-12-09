@@ -18,6 +18,7 @@ import {
   saveSettings,
   getSettings,
 } from "@/lib/cms";
+import { revalidatePath, refresh } from "next/cache";
 
 export async function loginAction(_prev: { error?: string } | null, formData: FormData) {
   const password = String(formData.get("password") || "").trim();
@@ -58,19 +59,37 @@ export async function saveCms(col: string, payload: unknown) {
   if (!(await isAdmin())) return { ok: false, error: "Please log in again." };
   const write = writers[col];
   if (!write) return { ok: false, error: "Unknown section." };
-  await write(payload);
-  return { ok: true };
+  try {
+    await write(payload);
+    revalidatePath("/", "layout");
+    refresh();
+    return { ok: true };
+  } catch (error) {
+    return { ok: false, error: error instanceof Error ? error.message : "Could not save. Please try again." };
+  }
 }
 
 export async function uploadImage(formData: FormData) {
   if (!(await isAdmin())) return { ok: false as const, error: "Please log in again." };
   const file = formData.get("file");
-  if (!(file instanceof File)) return { ok: false as const, error: "No file" };
+  if (!(file instanceof File)) return { ok: false as const, error: "No file selected." };
+
+  const allowed: Record<string, string> = {
+    "image/jpeg": ".jpg",
+    "image/png": ".png",
+    "image/webp": ".webp",
+    "image/avif": ".avif",
+    "image/gif": ".gif",
+  };
+  const ext = allowed[file.type];
+  if (!ext) return { ok: false as const, error: "Please choose a JPG, PNG, GIF, WEBP or AVIF image." };
+  if (file.size > 10 * 1024 * 1024) return { ok: false as const, error: "Please choose an image smaller than 10 MB." };
+
   const buf = Buffer.from(await file.arrayBuffer());
-  const ext = path.extname(file.name) || ".jpg";
   const name = `${Date.now()}${ext}`;
   const dir = path.join(process.cwd(), "public", "uploads");
   await fs.mkdir(dir, { recursive: true });
   await fs.writeFile(path.join(dir, name), buf);
+  revalidatePath("/", "layout");
   return { ok: true as const, url: `/uploads/${name}` };
 }

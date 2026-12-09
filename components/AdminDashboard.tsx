@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import NextImage from "next/image";
 import type { Banner, BlogPost, Coupon, InstagramPost, Order, Product, Quote, Review, Settings } from "@/lib/types";
 import { uid } from "@/lib/format";
 import { OCCASIONS } from "./adminOccasions";
@@ -26,15 +27,22 @@ export function AdminDashboard({ initial }: { initial: Data }) {
   const [msg, setMsg] = useState("");
 
   async function save(col: keyof Data, payload: unknown) {
-    const res = await saveCms(col, payload);
-    setMsg(res.ok ? "Saved. Your website is updated." : res.error || "Could not save. Please try again.");
+    setMsg("Saving...");
+    try {
+      const res = await saveCms(col, payload);
+      setMsg(res.ok ? "Saved. Your website is updated." : res.error || "Could not save. Please try again.");
+    } catch {
+      setMsg("Could not save. Check the image URL or your connection and try again.");
+    }
   }
 
   async function upload(file: File) {
     const fd = new FormData();
     fd.set("file", file);
     const d = await uploadImage(fd);
-    return d.ok ? d.url : "";
+    if (d.ok) return d.url;
+    setMsg(d.error);
+    return "";
   }
 
   return (
@@ -50,7 +58,7 @@ export function AdminDashboard({ initial }: { initial: Data }) {
           </button>
         </form>
       </div>
-      {msg && <p className="mt-4 rounded-full bg-blush/40 px-4 py-2 text-sm">{msg}</p>}
+      {msg && <p role="status" aria-live="polite" className="mt-4 rounded-full bg-blush/40 px-4 py-2 text-sm">{msg}</p>}
       <div className="mt-6 flex flex-wrap gap-2">
         {TABS.map((t) => (
           <button
@@ -198,15 +206,16 @@ export function AdminDashboard({ initial }: { initial: Data }) {
           settings={data.settings}
           onChange={(settings) => setData({ ...data, settings })}
           onSave={() => save("settings", data.settings)}
+          upload={upload}
         />
       )}
     </div>
   );
 }
 
-function Save({ onClick }: { onClick: () => void }) {
+function Save({ onClick, disabled }: { onClick: () => void; disabled?: boolean }) {
   return (
-    <button className="btn-gold mt-4 rounded-full px-8 py-3" onClick={onClick}>
+    <button disabled={disabled} className="btn-gold mt-4 rounded-full px-8 py-3 disabled:cursor-not-allowed disabled:opacity-50" onClick={onClick}>
       Save changes
     </button>
   );
@@ -359,7 +368,7 @@ function ProductsTab({
                       const f = e.target.files?.[0];
                       if (!f) return;
                       const url = await upload(f);
-                      patch(i, { images: [...p.images, url] });
+                      if (url) patch(i, { images: [...p.images, url] });
                     }}
                   />
                 </label>
@@ -421,12 +430,47 @@ function SettingsTab({
   settings,
   onChange,
   onSave,
+  upload,
 }: {
   settings: Settings;
   onChange: (s: Settings) => void;
   onSave: () => void;
+  upload: (f: File) => Promise<string>;
 }) {
+  const [imageStatus, setImageStatus] = useState<"checking" | "valid" | "invalid">(settings.heroImage ? "valid" : "invalid");
+  const [uploading, setUploading] = useState(false);
   const set = (k: keyof Settings, v: string | number | boolean) => onChange({ ...settings, [k]: v });
+
+  function checkHeroImage(url: string) {
+    set("heroImage", url);
+    if (!url.trim()) {
+      setImageStatus("invalid");
+      return;
+    }
+
+    let valid = false;
+    try {
+      if (url.startsWith("/")) valid = true;
+      else {
+        const parsed = new URL(url);
+        valid = parsed.protocol === "http:" || parsed.protocol === "https:";
+      }
+    } catch {
+      valid = false;
+    }
+
+    if (!valid) {
+      setImageStatus("invalid");
+      return;
+    }
+
+    setImageStatus("checking");
+    const image = new window.Image();
+    image.onload = () => setImageStatus("valid");
+    image.onerror = () => setImageStatus("invalid");
+    image.src = url;
+  }
+
   return (
     <div className="mt-8 grid gap-3 md:grid-cols-2">
       <p className="md:col-span-2 font-serif text-2xl">Website & WhatsApp settings</p>
@@ -440,7 +484,34 @@ function SettingsTab({
       <Field label="Free delivery above" value={settings.freeDeliveryAbove} onChange={(v) => set("freeDeliveryAbove", Number(v))} />
       <Field label="Hero headline" value={settings.heroHeadline} onChange={(v) => set("heroHeadline", v)} />
       <Field label="Hero subheadline" value={settings.heroSubheadline} onChange={(v) => set("heroSubheadline", v)} />
-      <Field label="Hero image URL" value={settings.heroImage} onChange={(v) => set("heroImage", v)} />
+      <div className="md:col-span-2">
+        <Field label="Hero image URL" value={settings.heroImage} onChange={checkHeroImage} />
+        <label className="mt-3 block text-xs uppercase tracking-widest text-muted">
+          Or upload a hero image
+          <input
+            type="file"
+            accept="image/jpeg,image/png,image/webp,image/avif,image/gif"
+            className="mt-1 block"
+            disabled={uploading}
+            onChange={async (e) => {
+              const file = e.target.files?.[0];
+              if (!file) return;
+              setUploading(true);
+              const url = await upload(file);
+              setUploading(false);
+              if (url) checkHeroImage(url);
+            }}
+          />
+        </label>
+        {settings.heroImage && (
+          <div className="mt-3 h-48 overflow-hidden rounded-xl border border-rose/20">
+            <NextImage src={settings.heroImage} alt="Hero preview" width={1200} height={480} className="h-48 w-full object-cover" />
+          </div>
+        )}
+        {imageStatus === "checking" && <p className="mt-2 text-sm text-muted">Checking hero image...</p>}
+        {imageStatus === "invalid" && <p className="mt-2 text-sm text-rose">Please choose a valid JPG, PNG, GIF, WEBP or AVIF image link/file.</p>}
+        {imageStatus === "valid" && <p className="mt-2 text-sm text-green-700">Hero image is ready.</p>}
+      </div>
       <Field label="About title" value={settings.aboutTitle} onChange={(v) => set("aboutTitle", v)} />
       <div className="md:col-span-2">
         <Field label="About story" area value={settings.aboutBody} onChange={(v) => set("aboutBody", v)} />
@@ -452,7 +523,7 @@ function SettingsTab({
       <Field label="Instagram handle" value={settings.instagramHandle} onChange={(v) => set("instagramHandle", v)} />
       <Field label="Admin password" value={settings.adminPassword} onChange={(v) => set("adminPassword", v)} />
       <Field label="Newsletter discount %" value={settings.newsletterDiscountPercent} onChange={(v) => set("newsletterDiscountPercent", Number(v))} />
-      <Save onClick={onSave} />
+      <Save onClick={onSave} disabled={imageStatus !== "valid"} />
     </div>
   );
 }
