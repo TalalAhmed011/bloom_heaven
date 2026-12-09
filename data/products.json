@@ -1,0 +1,560 @@
+[
+  {
+    "id": "p1",
+    "slug": "red-roses-luxury-bouquet",
+    "name": "Red Roses Luxury Bouquet",
+    "price": 5600,
+    "compareAtPrice": 5200,
+    "images": [
+      "https://images.unsplash.com/photo-1518895949257-7621c3c786d7?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1561181286-d3fee7d55364?auto=format&fit=crop&w=1200&q=80"
+    ],
+    "category": "Bouquets",
+    "occasions": [
+      "Valentine's Collection",
+      "Anniversary Flowers",
+      "Romance"
+    ],
+    "description": "A couture cluster of long-stemmed Ecuadorian red roses, bound in rose-gold silk and ivory tissue. The signature Blooms Heaven declaration of love — dense, fragrant, unforgettable.",
+    "shortDescription": "Long-stemmed luxury red roses in rose-gold wrap.",
+    "variants": [
+      {
+        "id": "p1-12",
+        "name": "12 stems",
+        "price": 4500,
+        "stock": 8
+      },
+      {
+        "id": "p1-24",
+        "name": "24 stems",
+        "price": 7900,
+        "stock": 5
+      },
+      {
+        "id": "p1-50",
+        "name": "50 stems",
+        "price": 14900,
+        "stock": 2
+      }
+    ],
+    "stock": 15,
+    "featured": true,
+    "bestseller": true,
+    "tags": [
+      "roses",
+      "romance",
+      "luxury"
+    ],
+    "colors": [
+      "Red",
+      "Ivory wrap"
+    ],
+    "relatedIds": [
+      "p2",
+      "p5",
+      "p8"
+    ]
+  },
+  {
+    "id": "p2",
+    "slug": "blush-peony-dream",
+    "name": "Blush Peony Dream",
+    "price": 6800,
+    "images": [
+      "https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1468327768560-75b778cbb551?auto=format&fit=crop&w=1200&q=80"
+    ],
+    "category": "Bouquets",
+    "occasions": [
+      "Wedding Flowers",
+      "Anniversary Flowers",
+      "Mother's Day Gifts"
+    ],
+    "description": "Cloud-soft blush peonies with ranunculus and eucalyptus. A bridal-favourite bouquet that photographs like couture and feels like a whisper.",
+    "shortDescription": "Seasonal peonies in a romantic blush palette.",
+    "variants": [
+      {
+        "id": "p2-std",
+        "name": "Classic",
+        "price": 6800,
+        "stock": 6
+      },
+      {
+        "id": "p2-luxe",
+        "name": "Atelier Luxe",
+        "price": 9800,
+        "stock": 3
+      }
+    ],
+    "stock": 9,
+    "featured": true,
+    "bestseller": true,
+    "tags": [
+      "peony",
+      "wedding",
+      "blush"
+    ],
+    "colors": [
+      "Blush",
+      "Ivory"
+    ],
+    "relatedIds": [
+      "p3",
+      "p6",
+      "p1"
+    ]
+  },
+  {
+    "id": "p3",
+    "slug": "ivory-garden-bridal",
+    "name": "Ivory Garden Bridal",
+    "price": 12500,
+    "images": [
+      "https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1519378058457-4c29a0a2efac?auto=format&fit=crop&w=1200&q=80"
+    ],
+    "category": "Wedding",
+    "occasions": [
+      "Wedding Flowers"
+    ],
+    "description": "An architectural garden bouquet of ivory roses, lisianthus, and trailing jasmine. Designed for the aisle — and the photographs that follow.",
+    "shortDescription": "Bridal garden bouquet in ivory and champagne.",
+    "variants": [
+      {
+        "id": "p3-bridal",
+        "name": "Bridal bouquet",
+        "price": 12500,
+        "stock": 4
+      },
+      {
+        "id": "p3-set",
+        "name": "Bridal + 4 posies",
+        "price": 22000,
+        "stock": 2
+      }
+    ],
+    "stock": 6,
+    "featured": true,
+    "bestseller": false,
+    "tags": [
+      "bridal",
+      "ivory",
+      "wedding"
+    ],
+    "colors": [
+      "Ivory",
+      "Champagne"
+    ],
+    "relatedIds": [
+      "p2",
+      "p7"
+    ]
+  },
+  {
+    "id": "p4",
+    "slug": "sunshine-birthday-bloom",
+    "name": "Sunshine Birthday Bloom",
+    "price": 3200,
+    "compareAtPrice": 3800,
+    "images": [
+      "https://images.unsplash.com/photo-1525310072745-f49212b5ac6d?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1508610048659-a06b669e3321?auto=format&fit=crop&w=1200&q=80"
+    ],
+    "category": "Bouquets",
+    "occasions": [
+      "Birthday Flowers",
+      "Thank You Flowers",
+      "Friendship"
+    ],
+    "description": "A joyful mix of sunflowers, gerberas and seasonal yellows — wrapped for birthdays that deserve a standing ovation.",
+    "shortDescription": "Bright birthday bouquet with sunflowers.",
+    "variants": [
+      {
+        "id": "p4-std",
+        "name": "Standard",
+        "price": 3200,
+        "stock": 12
+      },
+      {
+        "id": "p4-grand",
+        "name": "Grand",
+        "price": 4900,
+        "stock": 7
+      }
+    ],
+    "stock": 19,
+    "featured": true,
+    "bestseller": true,
+    "tags": [
+      "birthday",
+      "sunflower"
+    ],
+    "colors": [
+      "Yellow",
+      "Gold"
+    ],
+    "relatedIds": [
+      "p8",
+      "p9"
+    ]
+  },
+  {
+    "id": "p5",
+    "slug": "lavender-dusk-arrangement",
+    "name": "Lavender Dusk Arrangement",
+    "price": 4100,
+    "images": [
+      "https://images.unsplash.com/photo-1468327768560-75b778cbb551?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1508610048659-a06b669e3321?auto=format&fit=crop&w=1200&q=80"
+    ],
+    "category": "Arrangements",
+    "occasions": [
+      "Sympathy Flowers",
+      "Thank You Flowers",
+      "Mother's Day Gifts"
+    ],
+    "description": "Calming lavender, lisianthus and dusty miller in a champagne vessel. Quiet luxury for condolence, gratitude, or a Sunday table.",
+    "shortDescription": "Lavender arrangement in a champagne vase.",
+    "variants": [
+      {
+        "id": "p5-vase",
+        "name": "Vase arrangement",
+        "price": 4100,
+        "stock": 8
+      }
+    ],
+    "stock": 8,
+    "featured": false,
+    "bestseller": false,
+    "tags": [
+      "lavender",
+      "calm"
+    ],
+    "colors": [
+      "Lavender",
+      "Sage"
+    ],
+    "relatedIds": [
+      "p10",
+      "p2"
+    ]
+  },
+  {
+    "id": "p6",
+    "slug": "mothers-day-heirloom-hamper",
+    "name": "Mother's Day Heirloom Hamper",
+    "price": 8900,
+    "images": [
+      "https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1582794543139-8ac9cb0f7b11?auto=format&fit=crop&w=1200&q=80"
+    ],
+    "category": "Hampers",
+    "occasions": [
+      "Mother's Day Gifts",
+      "Thank You Flowers",
+      "Corporate gifting"
+    ],
+    "description": "A blush bouquet, artisanal chocolates, silk ribbon and a handwritten card — presented in our signature ivory hamper.",
+    "shortDescription": "Flowers, chocolate and silk in a luxury hamper.",
+    "variants": [
+      {
+        "id": "p6-std",
+        "name": "Heirloom",
+        "price": 8900,
+        "stock": 10
+      },
+      {
+        "id": "p6-royale",
+        "name": "Royale",
+        "price": 14500,
+        "stock": 4
+      }
+    ],
+    "stock": 14,
+    "featured": true,
+    "bestseller": true,
+    "tags": [
+      "hamper",
+      "mother",
+      "gift"
+    ],
+    "colors": [
+      "Blush",
+      "Gold"
+    ],
+    "relatedIds": [
+      "p2",
+      "p8"
+    ]
+  },
+  {
+    "id": "p7",
+    "slug": "orchid-atelier-plant",
+    "name": "Orchid Atelier Plant",
+    "price": 5500,
+    "images": [
+      "https://images.unsplash.com/photo-1563241527-3004b7be0ffd?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=1200&q=80"
+    ],
+    "category": "Plants",
+    "occasions": [
+      "Corporate gifting",
+      "Thank You Flowers",
+      "Anniversary Flowers"
+    ],
+    "description": "A sculptural phalaenopsis orchid in a matte ceramic vessel. Lasting beauty for desks, foyers and lasting gratitude.",
+    "shortDescription": "Premium orchid in ceramic.",
+    "variants": [
+      {
+        "id": "p7-single",
+        "name": "Single spike",
+        "price": 5500,
+        "stock": 9
+      },
+      {
+        "id": "p7-double",
+        "name": "Double spike",
+        "price": 7800,
+        "stock": 4
+      }
+    ],
+    "stock": 13,
+    "featured": false,
+    "bestseller": false,
+    "tags": [
+      "orchid",
+      "plant"
+    ],
+    "colors": [
+      "White",
+      "Green"
+    ],
+    "relatedIds": [
+      "p5",
+      "p10"
+    ]
+  },
+  {
+    "id": "p8",
+    "slug": "rose-gold-romance-box",
+    "name": "Rose Gold Romance Box",
+    "price": 7200,
+    "images": [
+      "https://images.unsplash.com/photo-1562690868-60bbe7293e94?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1518895949257-7621c3c786d7?auto=format&fit=crop&w=1200&q=80"
+    ],
+    "category": "Boxes",
+    "occasions": [
+      "Valentine's Collection",
+      "Anniversary Flowers",
+      "Surprise gifts"
+    ],
+    "description": "Preserved and fresh roses nestled in a rose-gold hat box. A keepsake that outlasts the evening.",
+    "shortDescription": "Hat-box roses with rose-gold finish.",
+    "variants": [
+      {
+        "id": "p8-m",
+        "name": "Medium",
+        "price": 7200,
+        "stock": 7
+      },
+      {
+        "id": "p8-l",
+        "name": "Large",
+        "price": 11000,
+        "stock": 3
+      }
+    ],
+    "stock": 10,
+    "featured": true,
+    "bestseller": true,
+    "tags": [
+      "box",
+      "roses",
+      "valentine"
+    ],
+    "colors": [
+      "Red",
+      "Rose gold"
+    ],
+    "relatedIds": [
+      "p1",
+      "p6"
+    ]
+  },
+  {
+    "id": "p9",
+    "slug": "friendship-pastel-posy",
+    "name": "Friendship Pastel Posy",
+    "price": 2400,
+    "images": [
+      "https://images.unsplash.com/photo-1519378058457-4c29a0a2efac?auto=format&fit=crop&w=1200&q=80"
+    ],
+    "category": "Bouquets",
+    "occasions": [
+      "Thank You Flowers",
+      "Birthday Flowers",
+      "Friendship"
+    ],
+    "description": "A sweet hand-tied posy of pastels — for the friend who always shows up.",
+    "shortDescription": "Petite pastel posy for friends.",
+    "variants": [
+      {
+        "id": "p9-std",
+        "name": "Posy",
+        "price": 2400,
+        "stock": 20
+      }
+    ],
+    "stock": 20,
+    "featured": false,
+    "bestseller": false,
+    "tags": [
+      "friendship",
+      "pastel"
+    ],
+    "colors": [
+      "Pink",
+      "Lilac"
+    ],
+    "relatedIds": [
+      "p4",
+      "p5"
+    ]
+  },
+  {
+    "id": "p10",
+    "slug": "quiet-white-sympathy",
+    "name": "Quiet White Sympathy",
+    "price": 4800,
+    "images": [
+      "https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&w=1200&q=80"
+    ],
+    "category": "Sympathy",
+    "occasions": [
+      "Sympathy Flowers"
+    ],
+    "description": "White lilies, roses and greenery composed with restraint. A dignified expression of condolence.",
+    "shortDescription": "White sympathy arrangement.",
+    "variants": [
+      {
+        "id": "p10-std",
+        "name": "Standing spray alternative",
+        "price": 4800,
+        "stock": 6
+      }
+    ],
+    "stock": 6,
+    "featured": false,
+    "bestseller": false,
+    "tags": [
+      "sympathy",
+      "white"
+    ],
+    "colors": [
+      "White",
+      "Green"
+    ],
+    "relatedIds": [
+      "p5",
+      "p7"
+    ]
+  },
+  {
+    "id": "p11",
+    "slug": "corporate-luxe-centrepiece",
+    "name": "Corporate Luxe Centrepiece",
+    "price": 9500,
+    "images": [
+      "https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=1200&q=80"
+    ],
+    "category": "Corporate",
+    "occasions": [
+      "Corporate gifting"
+    ],
+    "description": "Low, abundant centrepieces for boardrooms, launches and gala tables. Brand-neutral luxury in ivory and deep green.",
+    "shortDescription": "Event centrepiece for corporate tables.",
+    "variants": [
+      {
+        "id": "p11-1",
+        "name": "Single table",
+        "price": 9500,
+        "stock": 12
+      },
+      {
+        "id": "p11-6",
+        "name": "Set of 6",
+        "price": 52000,
+        "stock": 3
+      }
+    ],
+    "stock": 15,
+    "featured": false,
+    "bestseller": false,
+    "tags": [
+      "corporate",
+      "event"
+    ],
+    "colors": [
+      "Ivory",
+      "Green"
+    ],
+    "relatedIds": [
+      "p3",
+      "p7"
+    ]
+  },
+  {
+    "id": "p12",
+    "slug": "custom-atelier-bouquet",
+    "name": "Custom Atelier Bouquet",
+    "price": 5000,
+    "images": [
+      "https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=1200&q=80"
+    ],
+    "category": "Custom",
+    "occasions": [
+      "Wedding Flowers",
+      "Anniversary Flowers",
+      "Surprise gifts",
+      "Valentine's Collection"
+    ],
+    "description": "Tell us the story. We design a one-of-one bouquet — colour, fragrance, wrapping and card — then send a preview on WhatsApp before we create it.",
+    "shortDescription": "Fully custom florist design. Chat to begin.",
+    "variants": [
+      {
+        "id": "p12-s",
+        "name": "From Rs. 5,000",
+        "price": 5000,
+        "stock": 99
+      },
+      {
+        "id": "p12-m",
+        "name": "From Rs. 8,500",
+        "price": 8500,
+        "stock": 99
+      },
+      {
+        "id": "p12-l",
+        "name": "From Rs. 12,000",
+        "price": 12000,
+        "stock": 99
+      }
+    ],
+    "stock": 99,
+    "featured": true,
+    "bestseller": false,
+    "tags": [
+      "custom",
+      "atelier"
+    ],
+    "colors": [
+      "Any"
+    ],
+    "relatedIds": [
+      "p1",
+      "p2",
+      "p8"
+    ]
+  }
+]

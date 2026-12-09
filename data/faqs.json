@@ -1,0 +1,8 @@
+[
+  { "id": "f1", "question": "How do I order on WhatsApp?", "answer": "Tap Order Now on WhatsApp on any product. A pre-filled message opens with the product, price and quantity. Add your name and delivery address, then send. We confirm availability and payment within minutes." },
+  { "id": "f2", "question": "Do you offer same-day delivery?", "answer": "Yes, for orders placed before 4:00 PM within city limits, subject to stem availability. Out-of-city deliveries typically arrive the next day." },
+  { "id": "f3", "question": "Can I add a gift note?", "answer": "Absolutely. Include your message in the WhatsApp order or at checkout. We hand-write it on ivory cardstock with rose-gold foil." },
+  { "id": "f4", "question": "How do custom bouquets work?", "answer": "Tap Chat Before Ordering or Want a Customized Bouquet? Share colours, occasion and budget. Our florists design a unique arrangement and send a photo for approval." },
+  { "id": "f5", "question": "What is your freshness promise?", "answer": "Stems are conditioned in our atelier the morning of delivery. If a bouquet arrives below our standard, we replace it or refund — no questions asked." },
+  { "id": "f6", "question": "Which payment methods do you accept?", "answer": "Bank transfer, JazzCash, EasyPaisa, and cash on delivery for eligible areas. Payment details are shared on WhatsApp after we confirm your order." }
+]

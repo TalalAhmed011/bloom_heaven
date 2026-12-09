@@ -1,0 +1,45 @@
+[
+  {
+    "id": "r1",
+    "name": "Ayesha K.",
+    "location": "Karachi",
+    "rating": 5,
+    "text": "The Red Roses Luxury Bouquet arrived looking like a magazine editorial. My husband was speechless. Packaging was exquisite.",
+    "image": "https://images.unsplash.com/photo-1518895949257-7621c3c786d7?auto=format&fit=crop&w=600&q=70",
+    "productId": "p1",
+    "featured": true,
+    "date": "2026-08-12"
+  },
+  {
+    "id": "r2",
+    "name": "Omar R.",
+    "location": "Lahore",
+    "rating": 5,
+    "text": "Ordered on WhatsApp in under a minute. Same-day delivery, handwritten note, and the peonies were impossibly fresh.",
+    "productId": "p2",
+    "featured": true,
+    "date": "2026-07-02"
+  },
+  {
+    "id": "r3",
+    "name": "Sara M.",
+    "location": "Islamabad",
+    "rating": 5,
+    "text": "We used Ivory Garden Bridal for our nikkah. Guests asked for the florist before the cake was cut.",
+    "image": "https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&w=600&q=70",
+    "videoUrl": "https://www.youtube.com/embed/dQw4w9WgXcQ",
+    "productId": "p3",
+    "featured": true,
+    "date": "2026-03-18"
+  },
+  {
+    "id": "r4",
+    "name": "Hina T.",
+    "location": "Karachi",
+    "rating": 5,
+    "text": "Mother's Day hamper felt expensive in the best way. She still keeps the ribbon.",
+    "productId": "p6",
+    "featured": true,
+    "date": "2026-05-11"
+  }
+]

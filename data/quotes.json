@@ -1,0 +1,7 @@
+[
+  { "id": "q1", "text": "Flowers are the poetry of the earth.", "author": "Anonymous", "active": true },
+  { "id": "q2", "text": "Every flower blooms in its own time.", "author": "Anonymous", "active": true },
+  { "id": "q3", "text": "Love grows where flowers bloom.", "author": "Blooms Heaven", "active": true },
+  { "id": "q4", "text": "Say it with flowers.", "author": "Anonymous", "active": true },
+  { "id": "q5", "text": "A single rose can be my garden.", "author": "Leo Buscaglia", "active": true }
+]

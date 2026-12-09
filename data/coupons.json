@@ -1,0 +1,5 @@
+[
+  { "id": "c1", "code": "BLOOM10", "type": "percent", "value": 10, "minOrder": 0, "active": true, "expiresAt": "2027-12-31" },
+  { "id": "c2", "code": "LOVE500", "type": "fixed", "value": 500, "minOrder": 4000, "active": true },
+  { "id": "c3", "code": "WEDDING15", "type": "percent", "value": 15, "minOrder": 10000, "active": true }
+]

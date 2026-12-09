@@ -1,0 +1,32 @@
+[
+  {
+    "id": "b1",
+    "title": "Valentine Atelier",
+    "subtitle": "Rose-gold boxes and 50-stem declarations",
+    "cta": "Shop Valentine's",
+    "href": "/shop?occasion=Valentine%27s%20Collection",
+    "image": "https://images.unsplash.com/photo-1518895949257-7621c3c786d7?auto=format&fit=crop&w=1600&q=80",
+    "type": "seasonal",
+    "active": true
+  },
+  {
+    "id": "b2",
+    "title": "Weekly Deals",
+    "subtitle": "Sunshine Birthday Bloom — now Rs. 3,200",
+    "cta": "View deal",
+    "href": "/product/sunshine-birthday-bloom",
+    "image": "https://images.unsplash.com/photo-1525310072745-f49212b5ac6d?auto=format&fit=crop&w=1600&q=80",
+    "type": "weekly",
+    "active": true
+  },
+  {
+    "id": "b3",
+    "title": "Limited — 24 hours",
+    "subtitle": "Free city delivery on hampers above Rs. 8,000",
+    "cta": "Shop hampers",
+    "href": "/shop?category=Hampers",
+    "image": "https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=1600&q=80",
+    "type": "limited",
+    "active": true
+  }
+]
